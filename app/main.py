@@ -24,24 +24,25 @@ def get_all_services(
     veichle_model:str = None,
     service_status:str = None,
     mechanic_name:str = None,
+    service_id:str = None,
     db:Session = Depends(get_db)
     
     ):
-    db_services = db.query(Servicesc).all()
-    if db_services:
+    # db_services = db.query(Servicesc).all()
+    query_para= db.query(Servicesc)
+    if query_para:
         if service_status:
-            db_query = db.query(Servicesc).filter(Servicesc.service_status == service_status)
-            
-            return db_query.all()
+            query_para = query_para.filter(Servicesc.service_status == service_status)
+    
         if veichle_model:
-            db_query = db.query(Servicesc).filter(Servicesc.vehicle_model == veichle_model)
+            query_para = query_para.filter(Servicesc.vehicle_model == veichle_model)
             
-            return db_query.all()
         if mechanic_name:
-            db_query = db.query(Servicesc).filter(Servicesc.mechanic_name == mechanic_name)
+            query_para = query_para.filter(Servicesc.mechanic_name == mechanic_name)
+        if service_id:
+            query_para = query_para.filter(Servicesc.service_id == service_id)
             
-            return db_query.all()
-        return db_services
+        return query_para.all()
     raise HTTPException(status_code=404,detail="no services found")
 
 
