@@ -1,9 +1,5 @@
 from datetime import date
-<<<<<<< HEAD
-from pydantic import BaseModel,Field, EmailStr
-=======
-from pydantic import BaseModel,Field
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
+from pydantic import BaseModel, Field, EmailStr
 from typing import Optional, Literal
 
 class Services(BaseModel):
@@ -40,39 +36,33 @@ class ServicePatch(BaseModel):
     service_status: Optional[Literal["pending", "completed", "in progress"]] = None
     
     
-    
-    
-<<<<<<< HEAD
 class UserCreate(BaseModel):
      name: str
-     email:EmailStr
-     password:str
+     email: EmailStr
+     password: str
+
 
 class UserLogin(BaseModel):
-     email:EmailStr
-     password:str
+     email: EmailStr
+     password: str
 
 
 class UserResponse(BaseModel):
-     id:int
-     name:str
-     email:EmailStr
+     id: int
+     name: str
+     email: EmailStr
      # role:Literal['user','admin']
-     role:str
-     is_active:bool
+     role: str
+     is_active: bool
+
      class Config:
-        from_attributes = True
-        
-        
-        
-        
+          from_attributes = True
+
+
 class Token(BaseModel):
-    access_token: str
-    token_type: str
-        
-        
+     access_token: str
+     token_type: str
+
+
 class TokData(BaseModel):
-     email:EmailStr
-     
-=======
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
+     email: EmailStr

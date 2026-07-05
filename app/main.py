@@ -1,14 +1,7 @@
-<<<<<<< HEAD
 from fastapi import FastAPI, Depends, HTTPException,status
 from sqlalchemy.orm import Session
 from db import session
 from schema import Services,ServicePatch, UserCreate,UserLogin,UserResponse
-=======
-from fastapi import FastAPI, Depends, HTTPException  
-from sqlalchemy.orm import Session
-from db import session
-from schema import Services,ServicePatch
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
 from dbmodel import Servicesc
 
 app = FastAPI()
@@ -32,11 +25,8 @@ def get_all_services(
     service_status:str = None,
     mechanic_name:str = None,
     service_id:str = None,
-<<<<<<< HEAD
     vehicle_number:str = None,
     customer_name:str = None,
-=======
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
     db:Session = Depends(get_db)
     
     ):
@@ -54,15 +44,12 @@ def get_all_services(
         if service_id:
             query_para = query_para.filter(Servicesc.service_id == service_id)
             
-<<<<<<< HEAD
         if customer_name:
             query_para = query_para.filter(Servicesc.customer_name == customer_name)
             
         if vehicle_number:
             query_para = query_para.filter(Servicesc.vehicle_number == vehicle_number)
             
-=======
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
         return query_para.all()
     raise HTTPException(status_code=404,detail="no services found")
 
@@ -161,7 +148,6 @@ def updatef(id:int,upd : ServicePatch,db: Session = Depends(get_db)):
         setattr(db_update,key,value)
     db.commit()
     db.refresh(db_update)
-<<<<<<< HEAD
     return db_update
 
 
@@ -178,7 +164,7 @@ def register(user:UserCreate, db: Session = Depends(get_db)):
     
     
     
+
+    
     return 0
-=======
-    return db_update
->>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
+
