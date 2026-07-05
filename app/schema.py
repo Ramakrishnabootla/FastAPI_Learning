@@ -1,5 +1,9 @@
 from datetime import date
+<<<<<<< HEAD
 from pydantic import BaseModel,Field, EmailStr
+=======
+from pydantic import BaseModel,Field
+>>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
 from typing import Optional, Literal
 
 class Services(BaseModel):
@@ -38,6 +42,7 @@ class ServicePatch(BaseModel):
     
     
     
+<<<<<<< HEAD
 class UserCreate(BaseModel):
      name: str
      email:EmailStr
@@ -69,3 +74,5 @@ class Token(BaseModel):
 class TokData(BaseModel):
      email:EmailStr
      
+=======
+>>>>>>> 4cf1913d9d2e95db3f334166bb01ab4ce42d4ec6
